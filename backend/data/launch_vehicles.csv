@@ -1,0 +1,8 @@
+name,provider,max_payload_leo_kg,supported_orbits,launch_cost_usd,reliability
+Rocket Lab Electron,Rocket Lab,300,"LEO",7500000,0.98
+Falcon 9,SpaceX,22800,"LEO|SSO",67000000,0.99
+Falcon Heavy,SpaceX,63800,"LEO|SSO|GEO",97000000,0.98
+PSLV,ISRO,3800,"LEO|SSO",30000000,0.96
+GSLV Mk III,ISRO,10000,"LEO|GEO",60000000,0.95
+Ariane 6,ESA,21500,"LEO|GEO",85000000,0.97
+Vulcan,ULA,27200,"LEO|GEO",110000000,0.96
