@@ -1,8 +1,21 @@
-name,provider,max_payload_leo_kg,supported_orbits,launch_cost_usd,reliability
-Rocket Lab Electron,Rocket Lab,300,"LEO",7500000,0.98
-Falcon 9,SpaceX,22800,"LEO|SSO",67000000,0.99
-Falcon Heavy,SpaceX,63800,"LEO|SSO|GEO",97000000,0.98
-PSLV,ISRO,3800,"LEO|SSO",30000000,0.96
-GSLV Mk III,ISRO,10000,"LEO|GEO",60000000,0.95
-Ariane 6,ESA,21500,"LEO|GEO",85000000,0.97
-Vulcan,ULA,27200,"LEO|GEO",110000000,0.96
+vehicle,provider,country,reusable,max_payload_leo_kg,max_payload_sso_kg,max_payload_gto_kg,max_payload_geo_kg,reliability,launch_cost_usd,supported_orbits,supported_launch_sites
+Falcon 9,SpaceX,USA,Yes,22800,17000,8300,3500,0.99,67000000,"LEO,SSO,GTO,GEO","Cape Canaveral,Vandenberg,Kennedy"
+Falcon Heavy,SpaceX,USA,Yes,63800,50000,26700,12000,0.98,97000000,"LEO,SSO,GTO,GEO","Cape Canaveral,Kennedy"
+Starship,SpaceX,USA,Yes,150000,100000,21000,10000,0.75,90000000,"LEO,SSO,GTO,GEO","Starbase"
+Electron,Rocket Lab,USA/New Zealand,No,300,200,0,0,0.97,7500000,"LEO,SSO","Mahia,Wallops"
+Neutron,Rocket Lab,USA,Yes,13000,10000,1500,0,0.90,50000000,"LEO,SSO,GTO","Wallops"
+PSLV,ISRO,India,No,3800,1750,0,0,0.96,30000000,"LEO,SSO","Satish Dhawan"
+LVM3,ISRO,India,No,10000,8000,4000,0,0.95,60000000,"LEO,SSO,GTO","Satish Dhawan"
+GSLV Mk II,ISRO,India,No,5000,2500,2500,0,0.92,50000000,"LEO,GTO","Satish Dhawan"
+Ariane 6,Arianespace,Europe,No,21500,16000,11500,5000,0.97,85000000,"LEO,SSO,GTO,GEO","Kourou"
+Vega-C,Arianespace,Europe,No,3300,2300,0,0,0.95,40000000,"LEO,SSO","Kourou"
+Vulcan Centaur,ULA,USA,No,27000,18000,14600,6500,0.96,110000000,"LEO,SSO,GTO,GEO","Cape Canaveral"
+Atlas V,ULA,USA,No,18850,14000,8900,3700,0.99,109000000,"LEO,SSO,GTO,GEO","Cape Canaveral,Vandenberg"
+H3,JAXA,Japan,No,16500,12000,6500,3000,0.90,50000000,"LEO,SSO,GTO","Tanegashima"
+Long March 5,CASC,China,No,25000,18000,14000,6000,0.94,70000000,"LEO,SSO,GTO,GEO","Wenchang"
+Long March 7,CASC,China,No,13500,9000,5500,0,0.95,50000000,"LEO,SSO,GTO","Wenchang"
+Soyuz-2,Roscosmos,Russia,No,8200,4700,3250,0,0.97,48000000,"LEO,SSO,GTO","Baikonur,Vostochny"
+Angara A5,Roscosmos,Russia,No,24500,17000,7500,3500,0.88,90000000,"LEO,SSO,GTO,GEO","Plesetsk,Vostochny"
+New Glenn,Blue Origin,USA,Yes,45000,30000,13000,7000,0.80,70000000,"LEO,SSO,GTO,GEO","Cape Canaveral"
+Firefly Alpha,Firefly Aerospace,USA,No,1030,630,0,0,0.90,15000000,"LEO,SSO","Vandenberg"
+Terran R,Relativity Space,USA,Yes,23500,18000,5500,0,0.80,65000000,"LEO,SSO,GTO","Cape Canaveral"

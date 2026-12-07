@@ -1,6 +1,15 @@
-name,country,latitude,longitude,supported_orbits
-Kennedy Space Center,USA,28.572872,-80.648980,LEO|GEO
-Vandenberg Space Force Base,USA,34.7420,-120.5724,LEO|SSO
-Satish Dhawan Space Centre,India,13.7199,80.2304,LEO|SSO
-Guiana Space Centre,France,5.2360,-52.7680,LEO|GEO
-Rocket Lab Launch Complex 1,New Zealand,-39.2617,177.8649,LEO
+name,country,latitude,longitude,supported_orbits,supported_vehicles
+Kennedy Space Center,USA,28.572872,-80.648980,"LEO|MEO|GTO|GEO","Falcon 9|Falcon Heavy|Atlas V|New Glenn"
+Cape Canaveral Space Force Station,USA,28.396837,-80.605659,"LEO|MEO|GTO|GEO","Falcon 9|Falcon Heavy|Vulcan Centaur|Atlas V|New Glenn|Terran R"
+Vandenberg Space Force Base,USA,34.742000,-120.572400,"LEO|SSO|Polar","Falcon 9|Atlas V|Firefly Alpha"
+Satish Dhawan Space Centre,India,13.719900,80.230400,"LEO|MEO|SSO|GTO","PSLV|LVM3|GSLV Mk II"
+Guiana Space Centre,French Guiana,5.236000,-52.768000,"LEO|MEO|SSO|GTO|GEO","Ariane 6|Vega-C"
+Rocket Lab Launch Complex 1,New Zealand,-39.261700,177.864900,"LEO|SSO","Electron"
+Wallops Flight Facility,USA,37.940200,-75.466400,"LEO|SSO|MEO","Electron|Neutron"
+Tanegashima Space Center,Japan,30.401700,130.976100,"LEO|MEO|SSO|GTO","H3"
+Wenchang Space Launch Site,China,19.614400,110.951100,"LEO|MEO|GTO|GEO","Long March 5|Long March 7"
+Baikonur Cosmodrome,Kazakhstan,45.920600,63.342200,"LEO|MEO|SSO|GTO","Soyuz-2"
+Vostochny Cosmodrome,Russia,51.884400,128.333900,"LEO|MEO|SSO|GTO|GEO","Soyuz-2|Angara A5"
+Starbase,USA,25.997100,-97.156600,"LEO|GTO|GEO","Starship"
+Plesetsk Cosmodrome,Russia,62.927100,40.577700,"LEO|SSO|Polar","Angara A5"
+Mahia Launch Complex,New Zealand,-39.261700,177.864900,"LEO|SSO","Electron"

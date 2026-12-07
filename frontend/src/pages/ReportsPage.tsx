@@ -1,0 +1,11 @@
+import { useState } from "react";
+import type { MissionResponse } from "../types/mission";
+import { downloadMissionReport } from "../services/reportService";
+import { Empty } from "./DashboardPage";
+import { PageFrame } from "./MissionPlannerPage";
+
+export default function ReportsPage({ history }: { history: MissionResponse[] }) {
+    const [selected, setSelected] = useState(0); const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null); const mission = history[selected];
+    const download = () => { if (!mission) return; setBusy(true); setError(null); void downloadMissionReport(mission).catch(() => setError("The report could not be generated. Check that the backend is running.")).finally(() => setBusy(false)); };
+    return <PageFrame eyebrow="Document center" title="Mission reports" description="Generate a professional educational brief from a saved mission result. Reports use the existing FastAPI PDF service."><section className="panel panel-pad">{!mission ? <Empty title="No reports available" text="Generate and save a mission before exporting a report." /> : <><div className="report-selector"><label htmlFor="report-mission">Select mission</label><select id="report-mission" value={selected} onChange={(event) => setSelected(Number(event.target.value))}>{history.map((item, index) => <option value={index} key={index}>{item.mission_type} · {item.recommended_vehicle} · score {item.mission_score}</option>)}</select></div><div className="report-preview"><div><span className="eyebrow">Educational mission brief</span><h3>{mission.mission_type}</h3><p>{mission.recommended_vehicle} · {mission.target_orbit} · {mission.launch_site}</p></div><div className="report-score">{mission.mission_score}<small>/ 100</small></div></div><div className="report-facts"><span><b>Payload</b>{mission.payload_mass_kg.toLocaleString()} kg</span><span><b>Estimated cost</b>${mission.estimated_cost_usd.toLocaleString()}</span><span><b>Reliability</b>{(mission.reliability * 100).toFixed(0)}%</span><span><b>Weather</b>{mission.weather}</span></div><button className="primary-button report-download" onClick={download} disabled={busy}>{busy ? "Generating PDF..." : "Download PDF report"}</button>{error && <p className="error-box" role="alert">{error}</p>}</>}</section></PageFrame>;
+}
