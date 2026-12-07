@@ -1,16 +1,21 @@
 import type { MissionResponse } from "../types/mission";
+import { useState } from "react";
 import InfoCard from "./InfoCard";
 import ScoreCard from "./ScoreCard";
+import MissionAnalytics from "./MissionAnalytics";
+import { downloadMissionReport } from "../services/reportService";
 
 interface Props {
     mission: MissionResponse | null;
 }
 
 export default function MissionResult({ mission }: Props) {
+    const [reportError, setReportError] = useState<string | null>(null);
+    const [isDownloadingReport, setIsDownloadingReport] = useState(false);
 
     if (!mission) {
         return (
-            <div className="bg-slate-900 rounded-xl p-8 w-[550px] shadow-xl flex items-center justify-center">
+            <div className="panel empty-state">
                 <div className="text-center">
                     <h2 className="text-2xl font-bold mb-3">
                         🚀 No Mission Generated
@@ -30,14 +35,14 @@ export default function MissionResult({ mission }: Props) {
     }
 
     return (
-        <div className="w-[550px]">
+        <div>
 
             <h2 className="text-3xl font-bold mb-6">
                 🚀 Mission Results
             </h2>
 
             {/* Basic Mission Information */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="result-grid">
 
                 <InfoCard
                     title="Rocket"
@@ -90,11 +95,32 @@ export default function MissionResult({ mission }: Props) {
             </div>
 
             {/* Mission Score */}
-            <div className="mt-6">
+            <div className="section-gap">
                 <ScoreCard
                     score={mission.mission_score}
                 />
             </div>
+
+            <button
+                className="report-button"
+                onClick={() => {
+                    setReportError(null);
+                    setIsDownloadingReport(true);
+                    void downloadMissionReport(mission)
+                        .catch((error: unknown) => {
+                            console.error("Mission report download failed.", error);
+                            setReportError("The report could not be downloaded. Please try again.");
+                        })
+                        .finally(() => setIsDownloadingReport(false));
+                }}
+                type="button"
+                disabled={isDownloadingReport}
+            >
+                {isDownloadingReport ? "Preparing report..." : "Download educational mission report (PDF)"}
+            </button>
+            {reportError && <p className="mt-2 text-sm text-red-300" role="alert">{reportError}</p>}
+
+            <MissionAnalytics mission={mission} />
 
             {/* Payload Information */}
             <div className="mt-6 bg-slate-900 rounded-xl p-6 shadow-xl">
@@ -165,6 +191,14 @@ export default function MissionResult({ mission }: Props) {
                     )}
 
                 </ul>
+
+                {mission.recommendation_warnings.length > 0 && (
+                    <div className="mt-4 rounded-lg border border-amber-700/60 bg-amber-950/30 p-4 text-amber-100">
+                        {mission.recommendation_warnings.map((warning) => (
+                            <p key={warning}>{warning}</p>
+                        ))}
+                    </div>
+                )}
 
             </div>
 
@@ -285,6 +319,15 @@ export default function MissionResult({ mission }: Props) {
                                         </div>
 
                                     </div>
+
+                                    {alternative.warnings.length > 0 && (
+                                        <p className="mt-3 text-sm text-amber-300">
+                                            {alternative.warnings.join(" ")}
+                                        </p>
+                                    )}
+                                    <p className="mt-3 text-sm text-slate-400">
+                                        {Math.max(mission.vehicle_score - alternative.score, 0).toFixed(1)} points below the selected vehicle in this dataset score.
+                                    </p>
 
                                 </div>
                             )

@@ -5,12 +5,18 @@ import * as THREE from "three";
 
 import Atmosphere from "./Atmosphere";
 import Earth from "./Earth";
+import MissionSatellite from "./MissionSatellite";
 import StarsField from "./Starfield";
+import OrbitRing from "../OrbitRing";
 
 interface EarthGlobeProps {
     latitude?: number;
     longitude?: number;
     orbit?: string;
+    showAtmosphere?: boolean;
+    showStars?: boolean;
+    showOrbit?: boolean;
+    showSatellite?: boolean;
 }
 
 interface TextureErrorBoundaryProps {
@@ -48,9 +54,19 @@ class TextureErrorBoundary extends Component<
     }
 }
 
-export default function EarthGlobe(_props: EarthGlobeProps) {
+const orbitRadii: Record<string, number> = {
+    LEO: 1.18,
+    SSO: 1.24,
+    MEO: 1.45,
+    GEO: 1.75,
+};
+
+export default function EarthGlobe({ latitude, longitude, orbit, showAtmosphere = true, showStars = true, showOrbit = true, showSatellite = true }: EarthGlobeProps) {
+    const missionOrbit = orbit && orbitRadii[orbit] ? orbit : "LEO";
+    const orbitRadius = orbitRadii[missionOrbit];
+
     return (
-        <div className="h-[650px] overflow-hidden rounded-xl bg-slate-950">
+        <div className="h-[560px] overflow-hidden rounded-b-xl bg-slate-950">
             <TextureErrorBoundary>
                 <Canvas
                     camera={{ position: [0, 0.25, 4.25], fov: 42 }}
@@ -79,10 +95,12 @@ export default function EarthGlobe(_props: EarthGlobeProps) {
                     />
 
                     <Suspense fallback={null}>
-                        <Earth />
-                        <Atmosphere />
+                        <Earth latitude={latitude} longitude={longitude} />
+                        {showAtmosphere && <Atmosphere />}
                     </Suspense>
-                    <StarsField />
+                    {showStars && <StarsField />}
+                    {showOrbit && <OrbitRing orbit={missionOrbit} />}
+                    {showSatellite && <MissionSatellite radius={orbitRadius} />}
 
                     <OrbitControls
                         enablePan={false}

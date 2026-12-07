@@ -37,6 +37,7 @@ export interface MissionAlternative {
     reusable: string;
 
     reasons: string[];
+    warnings: string[];
 }
 
 
@@ -85,6 +86,7 @@ export interface MissionResponse {
     // -----------------------------------------
 
     recommendation_reasons: string[];
+    recommendation_warnings: string[];
 
     score_breakdown: ScoreBreakdown;
 

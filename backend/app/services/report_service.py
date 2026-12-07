@@ -1,5 +1,6 @@
 from io import BytesIO
-from reportlab.lib.colors import HexColor
+from html import escape
+
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 
@@ -21,29 +22,52 @@ class ReportService:
 
         story = []
 
-        story.append(Paragraph("🚀 AstraPlan Mission Report", title))
+        story.append(Paragraph(" AstraPlan Mission Report", title))
         story.append(Spacer(1, 20))
 
         story.append(Paragraph("Mission Overview", heading))
         story.append(Spacer(1, 8))
 
         fields = [
-            ("Launch Site", mission.get("launch_site")),
-            ("Country", mission.get("country")),
-            ("Rocket", mission.get("recommended_vehicle")),
-            ("Target Orbit", mission.get("target_orbit")),
-            ("Latitude", mission.get("latitude")),
-            ("Longitude", mission.get("longitude")),
-            ("Mission Score", mission.get("score")),
+            ("Mission type", mission.get("mission_type")),
+            ("Payload", ReportService._format_kg(mission.get("payload_mass_kg"))),
+            ("Target orbit", mission.get("target_orbit")),
+            ("Recommended vehicle", mission.get("recommended_vehicle")),
+            ("Launch provider", mission.get("provider")),
+            ("Launch site", mission.get("launch_site")),
+            ("Estimated cost", ReportService._format_currency(mission.get("estimated_cost_usd"))),
+            ("Reliability estimate", ReportService._format_percent(mission.get("reliability"))),
+            ("Weather assessment", mission.get("weather")),
+            ("Mission score", mission.get("mission_score")),
         ]
 
         for label, value in fields:
             story.append(
                 Paragraph(
-                    f"<b>{label}:</b> {value}",
+                    f"<b>{escape(label)}:</b> {escape(ReportService._display(value))}",
                     normal,
                 )
             )
+
+        story.append(Spacer(1, 18))
+        story.append(Paragraph("Recommendation rationale", heading))
+        for reason in mission.get("recommendation_reasons", []):
+            story.append(Paragraph(f"• {escape(ReportService._display(reason))}", normal))
+
+        story.append(Spacer(1, 18))
+        story.append(Paragraph("Limitations and assumptions", heading))
+        story.append(Paragraph(
+            "AstraPlan-AI is an independent educational simulation. Cost, reliability, "
+            "weather, vehicle, and scoring values are planning estimates from the project "
+            "dataset and are not certified engineering calculations or launch authorization.",
+            normal,
+        ))
+        story.append(Spacer(1, 10))
+        story.append(Paragraph(
+            "Data sources: project-maintained launch-vehicle and launch-site datasets; "
+            "simulated weather assessment. Verify all data with authoritative sources before use.",
+            normal,
+        ))
 
         story.append(Spacer(1, 25))
 
@@ -61,3 +85,19 @@ class ReportService:
         buffer.close()
 
         return pdf
+
+    @staticmethod
+    def _display(value: object) -> str:
+        return "Not available" if value is None else str(value)
+
+    @staticmethod
+    def _format_currency(value: object) -> str:
+        return f"${float(value):,.0f}" if value is not None else "Not available"
+
+    @staticmethod
+    def _format_kg(value: object) -> str:
+        return f"{float(value):,.0f} kg" if value is not None else "Not available"
+
+    @staticmethod
+    def _format_percent(value: object) -> str:
+        return f"{float(value):.0%}" if value is not None else "Not available"

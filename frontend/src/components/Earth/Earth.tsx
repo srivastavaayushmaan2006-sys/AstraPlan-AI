@@ -2,8 +2,15 @@ import { useFrame, useLoader } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
 
-export default function Earth() {
-    const earthRef = useRef<THREE.Mesh>(null);
+import LaunchMarker from "../LaunchMarker/LaunchMarker";
+
+interface Props {
+    latitude?: number;
+    longitude?: number;
+}
+
+export default function Earth({ latitude, longitude }: Props) {
+    const earthRef = useRef<THREE.Group>(null);
     const earthTexture = useLoader(
         THREE.TextureLoader,
         "/textures/earth.jpg"
@@ -19,20 +26,18 @@ export default function Earth() {
     });
 
     return (
-        <mesh
-            ref={earthRef}
-            castShadow
-            receiveShadow={true}
-        >
-            <sphereGeometry
-                args={[1, 48, 48]}
-            />
-
-            <meshStandardMaterial
-                map={earthTexture}
-                metalness={0}
-                roughness={1}
-            />
-        </mesh>
+        <group ref={earthRef}>
+            <mesh castShadow receiveShadow>
+                <sphereGeometry args={[1, 48, 48]} />
+                <meshStandardMaterial
+                    map={earthTexture}
+                    metalness={0}
+                    roughness={1}
+                />
+            </mesh>
+            {Number.isFinite(latitude) && Number.isFinite(longitude) && (
+                <LaunchMarker latitude={latitude!} longitude={longitude!} />
+            )}
+        </group>
     );
 }
