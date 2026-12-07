@@ -20,6 +20,8 @@ It is a software portfolio project, not a flight-design, launch-operations, proc
 - Mission analytics dashboard and educational feasibility indicator.
 - Interactive textured Earth, launch marker, orbit ring, animated satellite, atmosphere, stars, and camera controls.
 - PDF educational mission report.
+- Multi-page mission-control workspace with Dashboard, Mission Planner, 3D Visualization, Mission History, Analytics, Reports, and About/Documentation routes.
+- Browser-local mission history with reopen flow and report-center selection.
 - Restricted development CORS configuration and `/health` endpoint.
 
 ## Technology stack
@@ -33,6 +35,20 @@ It is a software portfolio project, not a flight-design, launch-operations, proc
 The React client sends a mission request to `POST /api/v1/mission/plan`. FastAPI delegates to separate orbit, vehicle, launch-site, weather, validation, and scoring services. The returned typed mission object drives the results cards, analytics, Earth visualization, and optional PDF request.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for implementation details.
+
+## Application routes
+
+| Route | Purpose |
+| --- | --- |
+| `/dashboard` | Mission-control overview, activity, and quick actions |
+| `/planner` | Mission inputs, generation, recommendation, and score details |
+| `/visualization` | Dedicated Earth, orbit, satellite, and visualization controls |
+| `/history` | Reopen locally saved mission studies |
+| `/analytics` | Score trends, mission analytics, and vehicle comparison |
+| `/reports` | Select a saved mission and download its PDF brief |
+| `/about` | Architecture, methodology, data sources, and disclaimer |
+
+The frontend uses browser history navigation with a dashboard redirect from `/` and a dedicated not-found state. Mission history is stored in `localStorage` under the `astraplan:mission-history` key; no mission history is sent to a third party.
 
 ## Repository layout
 
