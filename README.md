@@ -20,6 +20,8 @@ It is a software portfolio project, not a flight-design, launch-operations, proc
 - Mission analytics dashboard and educational feasibility indicator.
 - Interactive textured Earth, launch marker, orbit ring, animated satellite, atmosphere, stars, and camera controls.
 - PDF educational mission report.
+- Validated orbital-mechanics API for Keplerian calculations, propagation, and Hohmann transfers.
+- Optional SQLite mission repository with additive CRUD endpoints.
 - Multi-page mission-control workspace with Dashboard, Mission Planner, 3D Visualization, Mission History, Analytics, Reports, and About/Documentation routes.
 - Browser-local mission history with reopen flow and report-center selection.
 - Restricted development CORS configuration and `/health` endpoint.
@@ -82,6 +84,18 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 The health check is available at `http://127.0.0.1:8000/health`.
+
+### Orbital and mission-history API
+
+The existing planner remains available at `POST /api/v1/mission/plan`. Additional endpoints are additive:
+
+- `POST /api/v1/orbit/calculate`
+- `POST /api/v1/orbit/propagate`
+- `POST /api/v1/orbit/hohmann`
+- `POST`, `GET` `/api/v1/missions`
+- `GET`, `DELETE` `/api/v1/missions/{mission_id}`
+
+Orbital responses include units, model assumptions, and educational warnings. The built-in mission repository uses SQLite by default through `DATABASE_URL=sqlite:///./astraplan.db`; the repository boundary is designed for a future PostgreSQL adapter.
 
 ### Frontend
 
