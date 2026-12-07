@@ -5,7 +5,24 @@ Educational mission-planning software that combines a typed FastAPI backend, a R
 > AstraPlan-AI is a software engineering and aerospace-education project. It is not a flight-design, launch-operations, procurement, safety-critical, or real-time mission-control system. It is not affiliated with or endorsed by NASA, SpaceX, or any launch provider.
 
 ## Live demo
+Try AstraPlan-AI:
 https://astra-plan-ai.vercel.app
+
+Backend API:
+https://astraplan-ai-1.onrender.com
+
+API Status:
+https://astraplan-ai-1.onrender.com/api/v1/mission/status
+
+The frontend is deployed on Vercel, while the FastAPI backend is hosted on Render.
+
+Project Overview
+
+AstraPlan-AI is a full-stack aerospace software project designed to explore the engineering concepts behind preliminary space mission planning.
+
+The platform connects mission requirements, payload constraints, launch vehicle capabilities, orbital mechanics, launch-site compatibility, simulated weather assessments, and mission scoring into one interactive application.
+
+Rather than presenting recommendations as unexplained results, AstraPlan-AI provides supporting metrics, alternatives, and technical information to help users understand the reasoning behind a proposed mission.
 
 ## Why this project exists
 
