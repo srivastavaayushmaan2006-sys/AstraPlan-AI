@@ -4,23 +4,8 @@ Educational mission-planning software that combines a typed FastAPI backend, a R
 
 > AstraPlan-AI is a software engineering and aerospace-education project. It is not a flight-design, launch-operations, procurement, safety-critical, or real-time mission-control system. It is not affiliated with or endorsed by NASA, SpaceX, or any launch provider.
 
-## Screenshots
-
-No verified product screenshots are currently committed to the repository. The existing image assets are application artwork, a local Earth texture, and starter assets; they are not substitutes for product captures.
-
-For a portfolio presentation, capture and add verified screenshots of:
-
-1. Dashboard and mission-planner empty state.
-2. Generated mission recommendation with score breakdown and alternatives.
-3. 3D Earth/orbit visualization with the orbital analysis panel.
-4. Mission History with an imported or reopened local archive record.
-5. Reports page showing a generated PDF download flow.
-
-Do not add screenshots until their provenance and redistribution rights are clear. See [ASSET_CREDITS.md](ASSET_CREDITS.md).
-
 ## Live demo
-
-No live demo URL was verified from the repository during this review. `https://astra-plan-ai.vercel.app` appears in the example CORS configuration as a possible frontend origin; that configuration entry does not establish that the deployment is active or current.
+https://astra-plan-ai.vercel.app
 
 ## Why this project exists
 
