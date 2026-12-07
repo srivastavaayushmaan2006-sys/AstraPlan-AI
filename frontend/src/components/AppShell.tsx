@@ -1,6 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
-
-export type Route = "/dashboard" | "/planner" | "/visualization" | "/history" | "/analytics" | "/reports" | "/about" | "/404";
+import { useState, type ReactNode } from "react";
+import type { Route } from "../app/routing";
 
 const items: Array<{ path: Route; label: string; icon: string }> = [
     { path: "/dashboard", label: "Dashboard", icon: "⌂" },
@@ -11,17 +10,6 @@ const items: Array<{ path: Route; label: string; icon: string }> = [
     { path: "/reports", label: "Reports", icon: "▤" },
     { path: "/about", label: "About & docs", icon: "i" },
 ];
-
-function normalize(path: string): Route {
-    return items.some((item) => item.path === path) ? path as Route : "/404";
-}
-
-export function useRoute(): [Route, (path: Route) => void] {
-    const [route, setRoute] = useState<Route>(() => { if (window.location.pathname === "/") { window.history.replaceState({}, "", "/dashboard"); return "/dashboard"; } return normalize(window.location.pathname); });
-    useEffect(() => { const onPop = () => setRoute(normalize(window.location.pathname)); window.addEventListener("popstate", onPop); return () => window.removeEventListener("popstate", onPop); }, []);
-    const navigate = (path: Route) => { window.history.pushState({}, "", path); setRoute(path); window.scrollTo({ top: 0, behavior: "smooth" }); };
-    return [route, navigate];
-}
 
 interface Props { route: Route; navigate: (path: Route) => void; children: ReactNode; }
 export default function AppShell({ route, navigate, children }: Props) {

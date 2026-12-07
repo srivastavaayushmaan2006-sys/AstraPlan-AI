@@ -8,6 +8,11 @@ export interface MissionPlanRequest {
     mission_type: MissionType;
     payload_mass: number;
     budget: number;
+    target_altitude_km?: number;
+    inclination_deg?: number;
+    eccentricity?: number;
+    mission_duration_days?: number;
+    preferred_provider?: string;
 }
 
 
@@ -42,6 +47,8 @@ export interface MissionAlternative {
 
 
 export interface MissionResponse {
+    archive_id?: string;
+    created_at?: string;
 
     // -----------------------------------------
     // Mission
@@ -107,6 +114,8 @@ export interface MissionResponse {
     latitude: number;
 
     longitude: number;
+
+    launch_site_country: string;
 
 
     // -----------------------------------------

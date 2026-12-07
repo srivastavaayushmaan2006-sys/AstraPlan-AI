@@ -17,6 +17,12 @@ interface EarthGlobeProps {
     showStars?: boolean;
     showOrbit?: boolean;
     showSatellite?: boolean;
+    simulationPositionKm?: [number, number, number];
+    orbitElements?: {
+        semiMajorAxisKm: number;
+        eccentricity: number;
+        inclinationDeg: number;
+    };
 }
 
 interface TextureErrorBoundaryProps {
@@ -61,7 +67,7 @@ const orbitRadii: Record<string, number> = {
     GEO: 1.75,
 };
 
-export default function EarthGlobe({ latitude, longitude, orbit, showAtmosphere = true, showStars = true, showOrbit = true, showSatellite = true }: EarthGlobeProps) {
+export default function EarthGlobe({ latitude, longitude, orbit, simulationPositionKm, orbitElements, showAtmosphere = true, showStars = true, showOrbit = true, showSatellite = true }: EarthGlobeProps) {
     const missionOrbit = orbit && orbitRadii[orbit] ? orbit : "LEO";
     const orbitRadius = orbitRadii[missionOrbit];
 
@@ -99,8 +105,8 @@ export default function EarthGlobe({ latitude, longitude, orbit, showAtmosphere 
                         {showAtmosphere && <Atmosphere />}
                     </Suspense>
                     {showStars && <StarsField />}
-                    {showOrbit && <OrbitRing orbit={missionOrbit} />}
-                    {showSatellite && <MissionSatellite radius={orbitRadius} />}
+                    {showOrbit && <OrbitRing orbit={missionOrbit} {...orbitElements} />}
+                    {showSatellite && <MissionSatellite fallbackRadius={orbitRadius} positionKm={simulationPositionKm} />}
 
                     <OrbitControls
                         enablePan={false}
