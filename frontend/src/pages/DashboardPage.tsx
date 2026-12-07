@@ -1,7 +1,7 @@
 import type { MissionResponse } from "../types/mission";
 import { missionDate } from "../app/missionStore";
 import { PageFrame } from "./MissionPlannerPage";
-import type { Route } from "../components/AppShell";
+import type { Route } from "../app/routing";
 
 export default function DashboardPage({ history, navigate }: { history: MissionResponse[]; navigate: (path: Route) => void }) {
     const average = history.length ? history.reduce((sum, item) => sum + item.mission_score, 0) / history.length : 0;

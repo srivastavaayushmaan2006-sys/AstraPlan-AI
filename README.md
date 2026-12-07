@@ -50,7 +50,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for implementation details.
 | `/reports` | Select a saved mission and download its PDF brief |
 | `/about` | Architecture, methodology, data sources, and disclaimer |
 
-The frontend uses browser history navigation with a dashboard redirect from `/` and a dedicated not-found state. Mission history is stored in `localStorage` under the `astraplan:mission-history` key; no mission history is sent to a third party.
+The frontend uses browser history navigation with a dashboard redirect from `/` and a dedicated not-found state. Mission history is stored in `localStorage` under the `astraplan:mission-history` key; no mission history is sent to a third party. Imports validate the complete mission response, nested alternatives, numeric ranges, and archive version before accepting records. If browser storage is blocked or full, the current session remains usable in memory and the archive page displays a warning. The server-side SQLite CRUD API is disabled by default; set `ASTRAPLAN_ENABLE_MISSION_CRUD=true` only for a deliberately private/local deployment.
 
 ## Repository layout
 
@@ -95,7 +95,20 @@ The existing planner remains available at `POST /api/v1/mission/plan`. Additiona
 - `POST`, `GET` `/api/v1/missions`
 - `GET`, `DELETE` `/api/v1/missions/{mission_id}`
 
+Server-side mission CRUD is opt-in and returns HTTP 404 while disabled. The browser
+archive remains the normal portfolio/demo persistence path. When enabled, SQLite
+stores records in the local `DATABASE_URL` file, but free-hosting filesystems may
+be ephemeral and records can disappear after restart or redeployment.
+
 Orbital responses include units, model assumptions, and educational warnings. The built-in mission repository uses SQLite by default through `DATABASE_URL=sqlite:///./astraplan.db`; the repository boundary is designed for a future PostgreSQL adapter.
+
+#### Orbital model contract
+
+`altitude_km` is altitude above the spherical Earth surface. For eccentric requests it is explicitly the periapsis altitude; the backend derives `a = (R_e + h_p) / (1 - e)`, then computes apoapsis with `r_a = a(1 + e)`. Circular requests remain compatible because `e = 0` makes periapsis, apoapsis, and semi-major-axis radius identical.
+
+The backend uses `v = sqrt(mu(2/r - 1/a))`, `epsilon = -mu/(2a)`, and `T = 2*pi*sqrt(a^3/mu)`. Propagation advances mean anomaly and solves Kepler's equation `M = E - e*sin(E)` with safeguarded Newton iteration and a bracketed midpoint fallback. The returned Cartesian frame uses zero RAAN and zero argument of periapsis; inclination rotates the perifocal position about the x-axis. The model is an idealized two-body Keplerian model: it excludes atmosphere, drag, J2 and third-body perturbations, thrust arcs, ephemerides, and operational constraints. A zero-altitude orbit is accepted as a mathematical Earth-surface boundary case, not a physically sustainable orbit.
+
+Hohmann responses use the canonical fields `delta_v_1_km_s`, `delta_v_2_km_s`, `total_delta_v_km_s`, `transfer_semi_major_axis_km`, and `transfer_time_s`. The legacy `first_delta_v_km_s` and `second_delta_v_km_s` keys remain in the response as deprecated aliases for migration compatibility.
 
 ### Frontend
 
@@ -133,7 +146,7 @@ Returns either a detailed mission object or `{ "status": "...", "errors": ["..."
 
 ### `POST /api/v1/report/generate`
 
-Accepts a generated mission object and returns an `application/pdf` educational report.
+Accepts a generated mission object and returns an `application/pdf` educational report. The request requires `mission_type`, `target_orbit`, and `recommended_vehicle`; the remaining mission, score, alternative, and orbital fields are optional but validated when supplied. Numeric strings, NaN, infinity, negative prohibited values, oversized arrays, strings over their limits, malformed nested alternatives, and payloads over 200 KB return HTTP 422. PDF generation does not silently default invalid values.
 
 ## Testing and checks
 
@@ -146,7 +159,7 @@ cd ..\backend
 ..\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
-See [FINAL_AUDIT.md](FINAL_AUDIT.md) for executed results.
+Use `requirements-dev.txt` for local and CI test dependencies. Run the commands again after changes; [FINAL_AUDIT.md](FINAL_AUDIT.md) labels historical results and does not substitute for current verification.
 
 ## Deployment notes
 
@@ -155,6 +168,8 @@ See [FINAL_AUDIT.md](FINAL_AUDIT.md) for executed results.
 - Replace the two development-only origins in `backend/app/main.py` with explicit production frontend origins before deployment.
 - Keep `/textures/earth.jpg` in the built static output; Vite copies it from `public/`.
 - Add HTTPS, authentication/authorization as needed, server-side rate limiting, and dependency monitoring before public production use.
+- SQLite is a local, zero-cost persistence option. Free hosting may provide an ephemeral filesystem, so server-side mission records are not guaranteed to survive restarts or redeployments. Browser LocalStorage is a separate client-side archive and does not provide server durability.
+- The public/demo configuration keeps server-side mission CRUD disabled. LocalStorage is browser/device scoped; it survives browser refreshes when storage is available but is not synchronized with server SQLite.
 
 ## Screenshots
 

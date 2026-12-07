@@ -1,23 +1,27 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
+import { kmToScene, type CartesianKm } from "../../utils/orbitalVisualization";
 
 interface Props {
-    radius: number;
+    fallbackRadius: number;
+    positionKm?: CartesianKm;
 }
 
-export default function MissionSatellite({ radius }: Props) {
+export default function MissionSatellite({ fallbackRadius, positionKm }: Props) {
     const orbitRef = useRef<THREE.Group>(null);
+    const hasBackendPosition = Boolean(positionKm?.every(Number.isFinite));
 
     useFrame((_, delta) => {
-        if (orbitRef.current) {
-            orbitRef.current.rotation.z += delta * 0.22;
+        if (!hasBackendPosition && orbitRef.current) {
+            orbitRef.current.rotation.z += delta * 0.04;
         }
     });
 
+    const position = hasBackendPosition ? kmToScene(positionKm!) : [fallbackRadius, 0, 0] as [number, number, number];
     return (
         <group ref={orbitRef}>
-            <group position={[radius, 0, 0]} rotation={[0.2, 0, 0]}>
+            <group position={position} rotation={[0.2, 0, 0]}>
                 <mesh>
                     <boxGeometry args={[0.09, 0.07, 0.12]} />
                     <meshStandardMaterial color="#dbeafe" metalness={0.65} roughness={0.35} />

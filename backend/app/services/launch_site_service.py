@@ -33,10 +33,10 @@ class LaunchSiteService:
         """
         return self.df
 
-    def recommend(self, orbit: str):
+    def recommend(self, orbit: str, vehicle: str | None = None):
         """
-        Recommend a launch site capable of
-        supporting the requested orbit.
+        Recommend a launch site capable of supporting the requested orbit
+        and, when supplied, the selected launch vehicle.
         """
 
         orbit = orbit.upper().strip()
@@ -53,6 +53,19 @@ class LaunchSiteService:
                 ]
             )
         ]
+
+        if vehicle is not None:
+            vehicle_name = vehicle.strip().casefold()
+            candidates = candidates[
+                candidates["supported_vehicles"]
+                .fillna("")
+                .str.split("|")
+                .apply(
+                    lambda vehicles: vehicle_name in [
+                        item.strip().casefold() for item in vehicles
+                    ]
+                )
+            ]
 
         if candidates.empty:
             return None

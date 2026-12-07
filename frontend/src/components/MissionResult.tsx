@@ -3,7 +3,7 @@ import { useState } from "react";
 import InfoCard from "./InfoCard";
 import ScoreCard from "./ScoreCard";
 import MissionAnalytics from "./MissionAnalytics";
-import { downloadMissionReport } from "../services/reportService";
+import { downloadMissionReport, formatReportError } from "../services/reportService";
 
 interface Props {
     mission: MissionResponse | null;
@@ -107,9 +107,9 @@ export default function MissionResult({ mission }: Props) {
                     setReportError(null);
                     setIsDownloadingReport(true);
                     void downloadMissionReport(mission)
-                        .catch((error: unknown) => {
+                        .catch(async (error: unknown) => {
                             console.error("Mission report download failed.", error);
-                            setReportError("The report could not be downloaded. Please try again.");
+                            setReportError(await formatReportError(error));
                         })
                         .finally(() => setIsDownloadingReport(false));
                 }}

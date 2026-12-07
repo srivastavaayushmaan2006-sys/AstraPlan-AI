@@ -1,16 +1,8 @@
 from fastapi import APIRouter
-from pydantic import BaseModel
-
 from app.planners.mission_planner import generate_plan
-from app.schemas.mission import MissionResponse, ErrorResponse
+from app.schemas.mission import ErrorResponse, MissionRequest, MissionResponse
 
 router = APIRouter()
-
-
-class MissionRequest(BaseModel):
-    mission_type: str
-    payload_mass: float
-    budget: int
 
 
 @router.get("/status")
@@ -32,4 +24,3 @@ def plan_mission(request: MissionRequest):
         payload_mass=request.payload_mass,
         budget=request.budget,
     )
-    

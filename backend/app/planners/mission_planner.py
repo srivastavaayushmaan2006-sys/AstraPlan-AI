@@ -273,7 +273,8 @@ def generate_plan(
     # ------------------------------------------------
 
     site = site_service.recommend(
-        orbit
+        orbit,
+        vehicle=rocket["vehicle"],
     )
 
     if site is None:
@@ -285,7 +286,8 @@ def generate_plan(
         return {
             "status": "Mission planning failed",
             "errors": [
-                "No compatible launch site found."
+                f"No launch site in the project data supports both "
+                f"{rocket['vehicle']} and the {orbit} target orbit."
             ],
         }
 

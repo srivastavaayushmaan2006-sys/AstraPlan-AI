@@ -1,24 +1,37 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.schemas.mission import MissionResponse
+from app.core.config import mission_crud_enabled
+from app.schemas.mission import MissionRecord, MissionResponse
 from app.services.mission_repository import MissionRepository
 
-router = APIRouter(prefix="/missions", tags=["Mission history"])
+def _require_mission_crud() -> None:
+    if not mission_crud_enabled():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Server-side mission storage is disabled; use the browser-local archive.",
+        )
+
+
+router = APIRouter(
+    prefix="/missions",
+    tags=["Mission history"],
+    dependencies=[Depends(_require_mission_crud)],
+)
 repository = MissionRepository()
 
 
-@router.post("", status_code=status.HTTP_201_CREATED)
-def create_mission(mission: MissionResponse):
+@router.post("", status_code=status.HTTP_201_CREATED, response_model=MissionRecord)
+def create_mission(mission: MissionResponse) -> MissionRecord:
     return repository.create(mission.model_dump())
 
 
-@router.get("")
-def list_missions():
+@router.get("", response_model=list[MissionRecord])
+def list_missions() -> list[MissionRecord]:
     return repository.list()
 
 
-@router.get("/{mission_id}")
-def get_mission(mission_id: str):
+@router.get("/{mission_id}", response_model=MissionRecord)
+def get_mission(mission_id: str) -> MissionRecord:
     result = repository.get(mission_id)
     if result is None:
         raise HTTPException(status_code=404, detail="Mission not found")

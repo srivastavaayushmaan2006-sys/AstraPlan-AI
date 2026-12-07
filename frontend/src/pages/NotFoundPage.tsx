@@ -1,2 +1,2 @@
-import type { Route } from "../components/AppShell";
+import type { Route } from "../app/routing";
 export default function NotFoundPage({ navigate }: { navigate: (path: Route) => void }) { return <main className="page-frame"><section className="panel"><div className="empty-panel"><div className="empty-icon">?</div><h3>Page not found</h3><p>The requested mission-control route does not exist.</p><button className="primary-button compact" onClick={() => navigate("/dashboard")}>Return to dashboard</button></div></section></main>; }

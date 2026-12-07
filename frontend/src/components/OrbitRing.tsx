@@ -1,10 +1,14 @@
-import { Torus } from "@react-three/drei";
+import { Line, Torus } from "@react-three/drei";
+import { sampleOrbitalPath } from "../utils/orbitalVisualization";
 
 interface Props {
     orbit: string;
+    semiMajorAxisKm?: number;
+    eccentricity?: number;
+    inclinationDeg?: number;
 }
 
-export default function OrbitRing({ orbit }: Props) {
+export default function OrbitRing({ orbit, semiMajorAxisKm, eccentricity = 0, inclinationDeg = 0 }: Props) {
 
     let radius = 1.3;
     let color = "#22d3ee";
@@ -31,6 +35,11 @@ export default function OrbitRing({ orbit }: Props) {
             color = "#f59e0b";
             break;
 
+    }
+
+    if (Number.isFinite(semiMajorAxisKm) && Number.isFinite(eccentricity) && Number.isFinite(inclinationDeg)) {
+        const points = sampleOrbitalPath(semiMajorAxisKm!, eccentricity, inclinationDeg);
+        return <Line points={[...points, points[0]]} color={color} lineWidth={1.2} transparent opacity={0.82} />;
     }
 
     return (
